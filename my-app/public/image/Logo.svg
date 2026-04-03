@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="200" height="100" role="img" aria-label="ResQlink heartbeat logo">
+  <path d="M10 50 H50 L65 25 L80 75 L95 40 L110 60 H190"
+        stroke="#ffffff"
+        stroke-width="6"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@keyframes slow-pan {
+  0% { background-position: center top; }
+  100% { background-position: center bottom; }
+}
+.animate-slow-pan {
+  animation: slow-pan 20s linear infinite alternate;
+}
+/* SOS concentric rings + pulse effects (append to globals.css) */
+
+.sos-ring {
+  position: absolute;
+  border-radius: 9999px;
+  display: block;
+  transform: translate3d(0,0,0);
+}
+
+/* outer ring (largest, faint) */
+.sos-ring-outer {
+  width: 22.5rem;  /* 360px */
+  height: 22.5rem;
+  border: 6px solid rgba(255,255,255,0.07);
+  box-shadow: 0 0 40px rgba(255,255,255,0.03), inset 0 0 40px rgba(255,255,255,0.02);
+  animation: sos-pulse-outer 2.6s infinite ease-out;
+  z-index: 5;
+}
+
+/* middle ring */
+.sos-ring-mid {
+  width: 16.5rem; /* 264px */
+  height: 16.5rem;
+  border: 8px solid rgba(255,255,255,0.06);
+  box-shadow: 0 0 30px rgba(255,255,255,0.04);
+  animation: sos-pulse-mid 2s infinite ease-out;
+  z-index: 10;
+}
+
+/* inner ring */
+.sos-ring-inner {
+  width: 12rem; /* 192px */
+  height: 12rem;
+  border-radius: 9999px;
+  border: 10px solid rgba(255,255,255,0.03);
+  box-shadow: 0 0 18px rgba(255,255,255,0.05);
+  animation: sos-pulse-inner 1.6s infinite ease-out;
+  z-index: 15;
+}
+
+/* Scale down for smaller screens so circles don't overflow */
+@media (max-width: 420px) {
+  .sos-ring-outer { width: 16.5rem; height: 16.5rem; border-width: 5px; }
+  .sos-ring-mid   { width: 12rem;   height: 12rem;   border-width: 6px; }
+  .sos-ring-inner { width: 9.5rem;  height: 9.5rem;  border-width: 8px; }
+  button[aria-label="Send SOS"] { width: 11.5rem; height: 11.5rem; font-size: 2.25rem; }
+}
+
+/* Pulse animations (slightly different timings for layered feel) */
+@keyframes sos-pulse-outer {
+  0%   { transform: scale(0.9); opacity: 0.35; }
+  50%  { transform: scale(1.02); opacity: 0.18; }
+  100% { transform: scale(0.95); opacity: 0.35; }
+}
+@keyframes sos-pulse-mid {
+  0%   { transform: scale(0.95); opacity: 0.45; }
+  50%  { transform: scale(1.04); opacity: 0.22; }
+  100% { transform: scale(0.98); opacity: 0.45; }
+}
+@keyframes sos-pulse-inner {
+  0%   { transform: scale(1); opacity: 0.6; }
+  50%  { transform: scale(1.06); opacity: 0.28; }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+
+/* Make the white SOS button crisp, with a stronger inner shadow on black bg */
+button[aria-label="Send SOS"] {
+  border: 6px solid rgba(255,255,255,0.9);
+  background: white;
+  color: #b91c1c; /* red-700 */
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 30px 70px rgba(0,0,0,0.65),
+    0 6px 18px rgba(0,0,0,0.45);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+/* subtle focus style */
+button[aria-label="Send SOS"]:focus {
+  outline: 3px solid rgba(255,255,255,0.12);
+  outline-offset: 4px;
+}
+
+/* textarea styling (optional small textarea below button) */
+textarea[aria-label="Optional message"] {
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.95rem;
+}
+
+/* small header style */
+header h2 { letter-spacing: 0.18em; }
+
+/* ensure the rings remain centered on the button */
+.relative > .sos-ring { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+/* reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .sos-ring { animation: none !important; transition: none !important; }
+}
+/* Premium deep black shadow for white card containers */
+.shadow-deep-black {
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.85),
+    0 6px 18px rgba(0,0,0,0.65);
+}
+
+/* Slightly soften inner small card shadows (used for donation items) */
+.shadow-sm {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+.shadow-md {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+/* Inputs focus style */
+input:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.04);
+}
+
+/* Make the page responsive: stack action column under content on small screens */
+@media (max-width: 768px) {
+  .max-w-6xl { padding-left: 1rem; padding-right: 1rem; }
+  .w-72 { max-width: 100%; width: 100%; }
+  .flex.items-start { flex-direction: column; gap: 1rem; }
+}
+html, body {
+  background-color: #f7f7f7;
+  color: #111;
+  font-family: "Inter", sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #aaa;
+  border-radius: 10px;
+}
+
+button, input, textarea, select {
+  transition: all 0.2s ease;
+}
+button {
+  transition: all 0.3s ease-in-out;
+}
+
+input {
+  transition: all 0.2s ease-in-out;
+}
+
+input:focus {
+  transform: scale(1.02);
+}
+
+html, body {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+}
+input, select, button {
+  transition: all 0.25s ease-in-out;
+}
+
+input:focus, select:focus {
+  transform: scale(1.02);
+}
+
+html, body {
+  scroll-behavior: smooth;
+}
+@keyframes soft-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.7); }
+}
+
+li.live-alert {
+  animation: soft-glow 2s infinite;
+}
+html, body {
+  height: 100%;
+  overflow-y: auto !important;
+}
